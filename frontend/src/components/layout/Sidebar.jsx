@@ -3,7 +3,6 @@ import SidebarNav from "../ui/SidebarNav"
 import { logout } from "../../services/authServices"
 import { useNavigate } from "react-router-dom"
 import ToggleBotton from "../ui/ToggleBotton"
-import { useState } from "react"
 
 const Sidebar = ({ setSidebarOpen, sidebarOpen, user, setUser, isDesktop, colapsed, setColapsed }) => {
     const navigate = useNavigate();

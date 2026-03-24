@@ -4,9 +4,9 @@ import TaskCard from '../components/ui/TaskCard'
 import Button from '../components/ui/Button'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { useTasks } from '../hooks/useTasks'
 import { usePaginationUI } from '../hooks/usePaginationUI'
 import { useOutletContext } from 'react-router-dom'
+import { TASK_STATUS } from '../constants/taskOptions'
 
 const Dashboard = () => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -19,15 +19,13 @@ const Dashboard = () => {
     const start = page * pagination.limit - (pagination.limit - 1);//10-9 1 11
     const end = start + (tasks.length - 1);//1 + 10-1|11+10-1
 
-    // console.log("RENDER DASHBOARD", pagination.total);
     return (
         <section className='space-y-6'>
             <MainHeader />
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
-                <StatCard />
-                <StatCard />
-                <StatCard />
-                <StatCard />
+                <StatCard color={"blue"} percent={"100%"} titleStat={"Total"} />
+                {TASK_STATUS.map((priority) => (<StatCard key={priority.value} color={"blue"} percent={"100%"} titleStat={priority.label} />))}
+
             </div>
             <div className='border border-black/10 p-5  space-y-3 rounded-2xl'>
                 <p className='font-medium text-lg'>All Task {pagination.total}</p>

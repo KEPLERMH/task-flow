@@ -16,10 +16,9 @@ export const useTasks = () => {
         try {
             const filter = Object.fromEntries(searchParams.entries());
             const res = await getTasks(filter);
-
+            console.log(res.data);
             setTasks(res.data.tasks)
             setPagination({ total: res.data.total, nextCursor: res.data.nextCursor, limit: res.data.limit })
-            // console.log(res.data)
         } catch (error) {
             console.log(error)
         }
