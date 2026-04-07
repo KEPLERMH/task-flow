@@ -8,9 +8,9 @@ const router = Router();
 router.post("/", protec, async (req, res) => {
     try {
         const { status_id, priority_id, title, description, due_date } = req.body;
-        console.log(req.body);
-        if (!status_id || !priority_id || !title) {
-            return res.status(400).json({ message: "Missing required fileds" })
+
+        if (!Number.isInteger(status_id) || !Number.isInteger(priority_id) || !title) {
+            return res.status(400).json({ message: "Missing required fileds or" })
         }
 
 
@@ -27,60 +27,94 @@ router.post("/", protec, async (req, res) => {
 
 router.get("/", protec, async (req, res) => {
     try {
-        const { search, status, priority, cursor, limit = 5, sort = "t.id" } = req.query;
+        const { search, status, priority, cursor, limit = 5, sort = "t.id", statusxpage } = req.query;
         const allowedSort = ["t.id", "due_date", "created_at", "priority_id"];
         const sortField = allowedSort.includes(sort) ? sort : "t.id";
-        console.log("cursor: " + cursor);
-        let query = `SELECT t.id, t.title, t.description, t.due_date, e.name AS status, p.name AS priority FROM tasks t JOIN status e ON t.status_id = e.id JOIN priority p ON t.priority_id = p.id WHERE t.user_id = $1`;
+
+        let baseQuery = `FROM tasks t JOIN status e ON t.status_id = e.id JOIN priority p ON t.priority_id = p.id WHERE t.user_id = $1`
+
+
+
         const values = [req.user.id];
-        let index = 2;
-        if (parseInt(status)) {
-            query += ` AND t.status_id = $${index++}`;
-            values.push(status)//[req.user.id,status]
+
+        const filterValues = [req.user.id];
+        let filterIndex = 2;
+
+
+        if (statusxpage === "active") {
+            baseQuery += ` AND t.status_id IN (1,2)`;
+        } else if (statusxpage === "completed") {
+            baseQuery += ` AND t.status_id = 3`;
         }
 
-        if (parseInt(priority)) {
-            query += ` AND t.priority_id = $${index++}`;
-            values.push(priority)//[req.user.id,status,priority]
+        if (status && status !== "all") {
+            baseQuery += ` AND t.status_id = $${filterIndex++}`;
+            filterValues.push(status);
+        }
+
+        if (priority && priority !== "all") {
+            baseQuery += ` AND t.priority_id = $${filterIndex++}`;
+            filterValues.push(priority)//[req.user.id,status,priority]
         }
 
         if (search) {
-            query += ` AND t.title  ILIKE $${index++}`;
-            values.push(`%${search}%`);//[req.user.id,status,priority,"%algo%"]
+            baseQuery += ` AND t.title  ILIKE $${filterIndex++}`;
+            filterValues.push(`%${search}%`);//[req.user.id,status,priority,"%algo%"]
         }
 
+
+        //Decidemimos segun la condicion solo datos y el total
+        let dataQuery = `SELECT t.id, t.title, t.description, t.due_date, e.name AS status, p.name AS priority ${baseQuery}`;
+        const dataValues = [...filterValues];
+        let dataIndex = filterIndex;
+
         if (cursor) {
-            query += ` AND ${sortField}> $${index++}`;
-            values.push(cursor);
+            dataQuery += ` AND ${sortField}> $${dataIndex++}`;
+            dataValues.push(cursor);
         }
 
         //ordering
-        query += ` ORDER BY ${sortField}`
+        dataQuery += ` ORDER BY ${sortField}`
 
         //pagination
         // const offset = (page - 1) * limit;[a,b,c,v,d,f]
 
-        query += ` LIMIT $${index++}`;
-        values.push(limit + 1);
+        dataQuery += ` LIMIT $${dataIndex++}`;
+        dataValues.push(limit + 1);
 
-        const result = await pool.query(query, values);
+        const result = await pool.query(dataQuery, dataValues);
 
         const hasNextPage = result.rows.length > limit;
         const tasks = hasNextPage ? result.rows.slice(0, limit) : result.rows;
 
-        console.log(tasks);
-
         const nextCursor = hasNextPage ? tasks[tasks.length - 1].id : null;
 
-        //count total tasks
-        const totalQuery = await pool.query("SELECT COUNT(*) FROM tasks WHERE user_id =$1", [req.user.id])
+        //count total tasks whit queries
+        const totalFilterQuery = await pool.query(`SELECT COUNT(*) ${baseQuery}`, filterValues)
+        const totalFilterTasks = totalFilterQuery.rows[0].count;
+
+        const totalQuery = await pool.query("SELECT COUNT(*) FROM tasks WHERE user_id = $1", [req.user.id])
+        const TotalTasks = totalQuery.rows[0].count;//0
+
+        // Count total of status
+        const totalStatus = await pool.query("SELECT e.name AS status, COUNT(t.id) AS count FROM status e LEFT JOIN tasks t ON t.status_id = e.id  AND t.user_id = $1 GROUP BY e.name", [req.user.id]);
+        // console.log(totalStatus);
+        const stats = totalStatus.rows.reduce((acc, status) => {
+            const percent = TotalTasks > 0 ? Math.round((status.count * 100) / TotalTasks) : 0;
+            acc[status.status] = { count: Number(status.count), percent };
+            return acc;
+        }, {})
+
+
 
         res.status(200).json({
-            total: parseInt(totalQuery.rows[0].count),
+            total: parseInt(TotalTasks),
             nextCursor,
             limit: parseInt(limit),
-            tasks: tasks
+            tasks: tasks,
+            stats: { ...stats, totalFilterTasks }
         });
+
     } catch (error) {
         console.log(error);
         res.status(500).json({ message: "Error fetching tasks" })
@@ -103,6 +137,11 @@ router.put("/:id", protec, async (req, res) => {
         const id = Number(req.params.id);
         const userId = req.user.id;
         const { status_id, priority_id, title, description, due_date } = req.body;
+        console.log(status_id, priority_id);
+
+        if (!Number.isInteger(status_id) || !Number.isInteger(priority_id) || !title) {
+            return res.status(400).json({ message: "Missing required fileds or" })
+        }
 
         const taskExist = await pool.query("SELECT*FROM tasks WHERE id =$1 AND user_id=$2", [id, userId])
 
@@ -142,6 +181,13 @@ router.put("/:id", protec, async (req, res) => {
         values.push(id);//set title = "new t", description = "new d"
         const updateTask = await pool.query(`UPDATE tasks SET ${fields.join(", ")} WHERE id = $${index} RETURNING *`, values);
 
+        const update = await pool.query("SELECT * FROM tasks WHERE id = $1", [req.params.id])
+        console.log(values);
+        console.log(update.rows);
+        console.log(fields);
+
+
+        // console.log(updateTask.rows);
         res.status(201).json(updateTask.rows[0]);
     } catch (error) {
         console.log(error);

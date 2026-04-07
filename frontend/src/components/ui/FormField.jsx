@@ -6,6 +6,7 @@ const FormField = ({ label, type = "text", name, placeholder, as = "input", regi
     const { errors } = useFormState({ control, name })
     const Component = as;
     const isHTML = typeof Component === "string";
+
     const rules = {
         required: "The field is required",
         ...(name === "title" || name === "desc" && {
@@ -30,7 +31,7 @@ const FormField = ({ label, type = "text", name, placeholder, as = "input", regi
                     name={name}
                     control={control}
                     rules={rules}
-                    render={({ field }) => <Select {...field} {...props} />}
+                    render={({ field }) => <Component {...field} {...props} />}
                 />
             )
             }

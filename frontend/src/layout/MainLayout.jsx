@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { data, Outlet } from 'react-router-dom'
 import Header from '../components/layout/Header'
 import Sidebar from '../components/layout/Sidebar'
 import { useEffect, useState } from 'react';
@@ -12,10 +12,32 @@ const MainLayout = ({ user, setUser }) => {
     const [isDesktop, setIsDesktop] = useState(false);
     const [colapsed, setColapsed] = useState(false);
     const [activeTask, setActiveTask] = useState(null);
+    const [taskEditing, setTaskEditing] = useState(null);
 
     const tasksState = useTasks();
 
-    // const onClose = () => setActiveTask(null);
+    const onClose = () => {
+        setTaskEditing(null);
+        setActiveTask(null)
+    }
+
+    // create and update task
+    const handleSubmitTask = async (data) => {
+
+        const formattedData = {
+            ...data,
+            status_id: Number(data.status_id),
+            priority_id: Number(data.priority_id),
+        };
+
+
+        if (taskEditing) {
+            await tasksState.update(taskEditing.id, formattedData)
+        } else {
+            await tasksState.create(formattedData);
+        }
+        onClose();
+    }
 
     useEffect(() => {
         const handleResize = () => {
@@ -40,16 +62,14 @@ const MainLayout = ({ user, setUser }) => {
             <div className="h-screen flex flex-col">
                 <Header showFilter={showFilter} setShowFilter={setShowFilter} setSidebarOpen={setSidebarOpen} setActiveTask={setActiveTask} />
                 <main className='p-4 flex-1 overflow-y-auto'>
-                    <Outlet context={{ activeTask, setActiveTask, ...tasksState }} />
+                    <Outlet context={{ activeTask, setActiveTask, setTaskEditing, ...tasksState, }} />
                 </main>
             </div>
 
             {/* overlay active task  edit || new*/}
             {activeTask !== null && (
-                <Overlay onClose={() => setActiveTask(null)}>
-                    <div onClick={(e) => e.stopPropagation()} className='fixed inset-0  flex items-center justify-center'>
-                        <TaskForm onClose={() => setActiveTask(null)} setUser={setUser} reload={tasksState.reload} />
-                    </div>
+                <Overlay onClose={onClose}>
+                    <TaskForm onClose={onClose} setUser={setUser} reload={tasksState.reload} taskEditing={taskEditing} onSubmit={handleSubmitTask} />
                 </Overlay>
             )}
 

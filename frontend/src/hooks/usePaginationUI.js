@@ -4,9 +4,9 @@ export const usePaginationUI = () => {
     const [page, setPage] = useState(1);
     const [cursorStack, setCursorStack] = useState([]);
 
-    const goNext = (nextCurso, setSearchParams, currentCursor) => {//13 null
+    const goNext = (nextCurso, setSearchParams, currentCursor) => {//13 null|18 13
         if (!nextCurso) return;
-        setCursorStack(prev => [...prev, currentCursor || null])//[null]
+        setCursorStack(prev => [...prev, currentCursor || null])//[null] |[null,13]
         setSearchParams({ cursor: nextCurso });
         setPage(prev => prev + 1);//2
     }

@@ -1,54 +1,44 @@
 import StatCard from '../components/ui/StatCard'
 import MainHeader from '../components/ui/MainHeader'
-import TaskCard from '../components/ui/TaskCard'
-import Button from '../components/ui/Button'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
-import { usePaginationUI } from '../hooks/usePaginationUI'
 import { useOutletContext } from 'react-router-dom'
 import { TASK_STATUS } from '../constants/taskOptions'
+import { STATUS_CONFIG } from '../constants/taskConfig'
+import ListTasks from '../components/ui/ListTasks'
 
 const Dashboard = () => {
-    const [searchParams, setSearchParams] = useSearchParams();
-    // const { tasks, pagination, nextPage } = useTasks();
-    const { tasks, pagination, nextPage, reload } = useOutletContext();
-    const { page, setPage, goNext, goPrev } = usePaginationUI();
-    const totalPages = Math.ceil(pagination.total / pagination.limit)
-    console.log(totalPages)
+    const { tasks, pagination, nextPage, reload, setActiveTask, setTaskEditing, handleSubmitTask } = useOutletContext();
 
-    const start = page * pagination.limit - (pagination.limit - 1);//10-9 1 11
-    const end = start + (tasks.length - 1);//1 + 10-1|11+10-1
 
     return (
         <section className='space-y-6'>
-            <MainHeader />
+            <MainHeader title={"My tasks"} description={"Manage and track all your tasks in one place"} />
+
+            {/* stats about tasks */}
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
-                <StatCard color={"blue"} percent={"100%"} titleStat={"Total"} />
-                {TASK_STATUS.map((priority) => (<StatCard key={priority.value} color={"blue"} percent={"100%"} titleStat={priority.label} />))}
+
+                <StatCard total={pagination.total} textColor={"text-blue"} bg={"bg-blue/10"} percent={pagination.total > 0 ? "100" : "0"} titleStat={"Total"} />
+
+                {/* {TASK_STATUS.map((status) => {
+                    const config = STATUS_CONFIG[status.value];
+                    return (
+                        <StatCard key={status.value} total={pagination.stats[status.value].count} textColor={config.text} bg={config.bg} percent={pagination.stats[status.value].percent} titleStat={status.label} />
+
+                    )
+                })} */}
+
+                {TASK_STATUS.map((status) => {
+                    const config = STATUS_CONFIG[status.value];
+                    return (
+                        <StatCard key={status.value} title={status.label} value={pagination.stats[status.value].count} changue={pagination.stats[status.value].percent} config={config} />
+
+                    )
+                })}
 
             </div>
-            <div className='border border-black/10 p-5  space-y-3 rounded-2xl'>
-                <p className='font-medium text-lg'>All Task {pagination.total}</p>
-                <div className='grid grid-cols-1 gap-3'>
-                    {tasks.length > 0 && (tasks.map((task) => (<TaskCard key={task.id} task={task} />)))}
-                </div>
 
-                {/* pgination */}
-                <div className='flex items-center justify-between'>
-                    <p className='text-second'>Showing {start} to {end} of {pagination.total} </p>
-                    <div className='flex items-center gap-2'>
-                        <Button onClick={() => goPrev(setSearchParams)} disabled={page === 1}>
-                            <ChevronLeft className='w-4 h-4' />
-                        </Button>
+            {/* List of all the tasks and pagination */}
+            <ListTasks tasks={tasks} pagination={pagination} setActiveTask={setActiveTask} reload={reload} setTaskEditing={setTaskEditing} />
 
-                        <span className="px-3 py-1">Pg: {page}</span>
-
-                        <Button onClick={() => goNext(pagination.nextCursor, setSearchParams, searchParams.get("cursor"))} disabled={!pagination.nextCursor}>
-                            <ChevronRight className='w-4 h-4' />
-                        </Button>
-                    </div>
-                </div>
-            </div>
 
         </section>
     )
