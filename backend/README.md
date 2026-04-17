@@ -1,95 +1,98 @@
 # ⚙️ TaskFlow Backend
 
-## 🚧 Status
+## 🧾 Overview
 
-Active development — not production-ready.
+**TaskFlow Backend** is the REST API that powers the TaskFlow application.  
+It handles authentication, task management, business logic, and communication with the PostgreSQL database.
+
+The backend is fully deployed and currently operational, with continuous improvements focused on scalability, security, and maintainability.
 
 ---
 
-## 📖 Description
+## 🌐 Live API
 
-This is the backend API for **TaskFlow**, responsible for authentication, task management, and data persistence.
+- **Production Server:** Render
+- **Database:** Neon PostgreSQL
+
+---
+
+## 📌 Current Status
+
+✅ Fully deployed and working  
+✅ Authentication system completed  
+✅ Task CRUD completed  
+✅ Filtering and search completed  
+✅ Sorting and pagination completed  
+⚠️ Ongoing refactors and improvements  
+🚀 Continuous development
 
 ---
 
 ## 🧱 Tech Stack
 
-* Node.js
-* Express
-* PostgreSQL
-* JWT (authentication)
-* bcrypt (password hashing)
+- Node.js
+- Express.js
+- PostgreSQL
+- Neon Database
+- JWT Authentication
+- bcrypt
+- Cookie-based sessions
+- Middleware Architecture
 
 ---
 
-## 🔐 Authentication System
+## 🔐 Authentication & Security
 
-* JWT-based authentication
-* Secure password hashing using bcrypt
-* Middleware for protected routes
+- User Registration
+- User Login / Logout
+- JWT Token Authentication
+- HTTP-Only Cookies
+- Password Hashing with bcrypt
+- Protected Routes Middleware
+- CORS Configuration for Frontend Integration
 
 ---
 
 ## 📡 API Features
 
-### Auth
+## Auth Routes
 
-* Register user
-* Login user
+- Register user
+- Login user
+- Logout user
+- Get authenticated user
 
-### Tasks
+## Task Routes
 
-* Create task
-* Get tasks
-* Update task
-* Delete task
+- Create task
+- Get user tasks
+- Get task by ID
+- Update task
+- Delete task
 
 ---
 
 ## 🔎 Advanced Features
 
-* Filtering (status, priority)
-* Search by text
-* Cursor-based pagination
-* Dynamic sorting
+- Filter by task status
+- Filter by priority
+- Search tasks by title
+- Dynamic sorting
+- Pagination system
+- Optimized relational queries
 
+---
 
-## ⚙️ Installation
+## 🏗️ Project Structure
 
 ```bash
-npm install
-npm run dev
-```
-
----
-
-## 🔐 Environment Variables
-
-```env
-PORT=3000
-DATABASE_URL=postgresql://user:password@localhost:5432/taskflow
-JWT_SECRET=your_secret
-```
-
----
-
-## ⚠️ Current Limitations
-
-* Limited validation
-* No automated tests yet
-* Possible refactors in structure
-
----
-
-## 🎯 Goals
-
-* Improve scalability
-* Add testing
-* Strengthen security
-* Optimize performance
-
----
-
-## 📌 Notes
-
-Backend is evolving and subject to changes.
+backend/
+├── src/
+│   ├── config/
+│   ├── middleware/
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
+│
+├── package.json
+└── .env

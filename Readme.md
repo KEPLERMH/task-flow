@@ -2,62 +2,127 @@
 
 ## 🧾 Overview
 
-**TaskFlow** is a fullstack task management application designed to help users organize, prioritize, and track their daily tasks efficiently.
+**TaskFlow** is a fullstack task management application built to help users organize, prioritize, and track daily tasks efficiently.
 
-This project is currently under active development and focuses on applying modern development practices in both frontend and backend.
+The project focuses on applying modern frontend and backend development practices, clean architecture principles, authentication security, and real-world deployment workflows.
+
+TaskFlow is fully deployed and operational, with continuous improvements still in progress.
 
 ---
 
-## 🚧 Project Status
+## 🌐 Live Deployment
 
-⚠️ Work in Progress
+- **Frontend:** Vercel  
+- **Backend API:** Render  
+- **Database:** Neon (PostgreSQL)
 
-* Core features implemented
-* Continuous improvements in progress
-* Not production-ready
+---
+
+## 📌 Current Project Status
+
+✅ Core system deployed and working correctly  
+✅ Authentication system completed  
+✅ Full task CRUD completed  
+✅ Filters, search, sorting, pagination completed  
+✅ Protected routes completed  
+⚠️ Statistics section in progress  
+⚠️ Settings section in progress  
+🚀 Continuous improvements ongoing
 
 ---
 
 ## 🧱 Tech Stack
 
-### Frontend
+## Frontend
 
-* React
-* React Hook Form
-* Axios
+- React
+- React Router DOM
+- React Hook Form
+- Axios
+- Context API
+- CSS / Responsive UI
 
-### Backend
+## Backend
 
-* Node.js
-* Express
+- Node.js
+- Express.js
+- JWT Authentication
+- bcrypt
+- Middleware-based route protection
+- REST API Architecture
 
-### Database
+## Database
 
-* PostgreSQL
+- PostgreSQL
+- Neon (Cloud Database)
 
-### Authentication & Security
+## Deployment
 
-* JWT (JSON Web Tokens)
-* bcrypt (password hashing)
-* Middleware-based route protection
+- Vercel (Frontend)
+- Render (Backend)
+- GitHub (Version Control)
 
 ---
 
-## 🧩 Features
+## 🔐 Authentication & Security
 
-### 🔐 Authentication
+- User Registration
+- User Login / Logout
+- JWT Token Authentication
+- Password Hashing with bcrypt
+- Protected Private Routes
+- Cookie-based Authentication
+- Secure Cross-Origin Configuration (CORS)
 
-* User registration and login
-* Secure authentication using JWT
-* Password encryption with bcrypt
+---
 
-### 📋 Task Management
+## 📋 Main Features
 
-* Create, update, and delete tasks
-* Task listing
-* Filtering by status and priority
-* Search functionality
-* Sorting and pagination
+## Task Management
+
+- Create tasks
+- Edit tasks
+- Delete tasks
+- Update task status
+- Priority management
+- Due dates
+- Task descriptions
+
+## Filtering & Search
+
+- Filter by status
+- Filter by priority
+- Search by task title
+- Dynamic sorting
+- Pagination system
+
+## Dashboard
+
+- Personal task overview
+- Quick summaries
+- Task activity display
+
+---
+
+## 🚧 Features In Progress
+
+## 📊 Statistics
+
+Upcoming metrics and visual insights:
+
+- Completed tasks rate
+- Pending vs completed charts
+- Productivity summaries
+- Progress analytics
+
+## ⚙️ Settings
+
+Upcoming user customization options:
+
+- Profile settings
+- Password update
+- Preferences
+- UI customization
 
 ---
 
@@ -66,60 +131,15 @@ This project is currently under active development and focuses on applying moder
 ```bash
 taskflow/
 ├── backend/
+│   ├── src/
+│   ├── routes/
+│   ├── middleware/
+│   └── config/
+│
 ├── frontend/
+│   ├── src/
+│   ├── components/
+│   ├── pages/
+│   └── services/
+│
 └── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-### Clone the repository
-
-```bash
-git clone <your-repo-url>
-```
-
-### Run Backend
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### Run Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## 🔗 Deployment
-
-The application is deployed separately:
-
-* Frontend → Vercel
-* Backend → Render
-
----
-
-## 🎯 Goals
-
-* Build a scalable fullstack application
-* Apply best practices in software development
-* Improve UI/UX progressively
-* Strengthen backend architecture and security
-
----
-
-## 📌 Notes
-
-This project is continuously evolving and may undergo structural and functional changes.
-
----
-
-✨ *Work in progress... building and improving every day.*

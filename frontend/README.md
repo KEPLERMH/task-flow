@@ -1,103 +1,98 @@
 # 🎨 TaskFlow Frontend
 
-## 🚧 Status
+## 🧾 Overview
 
-Work in progress — UI and features are still evolving.
+**TaskFlow Frontend** is the client-side application that provides the user interface for the TaskFlow platform.
+
+It allows users to manage tasks, authenticate securely, organize workflows, and interact with the backend API through a responsive and modern interface.
+
+The frontend is fully deployed and operational, with continuous improvements focused on UI/UX, performance, and scalability.
 
 ---
 
-## 📖 Description
+## 🌐 Live Application
 
-The frontend of **TaskFlow** provides the user interface for interacting with the task management system.
+- **Frontend Deployment:** Vercel
+- **Backend API:** Render
+- **Database:** Neon PostgreSQL
+
+---
+
+## 📌 Current Status
+
+✅ Fully deployed and working  
+✅ Authentication UI completed  
+✅ Task CRUD interface completed  
+✅ Filters and search completed  
+✅ Protected routes completed  
+✅ Session persistence completed  
+⚠️ Statistics page in progress  
+⚠️ Settings page in progress  
+🚀 Continuous UI/UX improvements
 
 ---
 
 ## 🧱 Tech Stack
 
-* React
-* React Hook Form
-* Axios (primary HTTP client)
+- React
+- React Router DOM
+- React Hook Form
+- Axios
+- Context API
+- CSS / Responsive Design
+- Vite
 
 ---
 
-## ⚙️ Features
+## ⚙️ Core Features
 
-### 🔐 Authentication UI
+## 🔐 Authentication
 
-* Login form
-* Register form
-* Form handling with React Hook Form
+- Login page
+- Register page
+- Form validation
+- Persistent sessions
+- Protected navigation routes
 
-### 📋 Task Management UI
+## 📋 Task Management
 
-* Task list display
-* Create / edit / delete tasks
-* Integration with backend API
+- View tasks
+- Create tasks
+- Edit tasks
+- Delete tasks
+- Change task status
+- Priority management
+- Due date handling
 
-### 🔎 Filtering & Search
+## 🔎 Filtering & Search
 
-* Filter by status and priority
-* Search tasks
+- Filter by status
+- Filter by priority
+- Search by task title
+- Dynamic sorting
+- Pagination system
 
----
+## 📊 Dashboard
 
-## 🧠 Architecture
-
-
----
-
-## 🔗 API Communication
-
-Uses **Axios** to interact with the backend.
-
-```js
-axios.get("/tasks", {
-  headers: {
-    Authorization: `Bearer ${token}`
-  }
-});
-```
+- Personal task summary
+- Quick task overview
+- Activity visualization
 
 ---
 
-## 🧩 Features in Progress
-
-* UI/UX improvements
-* Global state management
-* Notifications (toasts)
-* Error handling
-* Protected routes
-* Session persistence
-
----
-
-## ⚠️ Current Limitations
-
-* UI not finalized
-* Limited user feedback
-* No loading states yet
-
----
-
-## 🚀 Installation
+## 🧠 Frontend Architecture
 
 ```bash
-npm install
-npm run dev
-```
-
----
-
-## 🎯 Goals
-
-* Build a clean and intuitive UI
-* Improve user experience
-* Keep components scalable and reusable
-
----
-
-## 📌 Notes
-
-Frontend is under continuous improvement.
-
-✨ *Designing the experience...*
+frontend/
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── layouts/
+│   ├── pages/
+│   └── routes/
+│
+├── public/
+├── package.json
+└── vite.config.js
