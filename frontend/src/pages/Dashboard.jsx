@@ -24,7 +24,7 @@ const Dashboard = () => {
                 {TASK_STATUS.map((status) => {
                     const config = STATUS_CONFIG[status.value];
                     return (
-                        <StatCard key={status.value} title={status.label} value={pagination.stats[status.value].count} changue={pagination.stats[status.value].percent} config={config} />
+                        <StatCard key={status.value} title={status.label} value={pagination.stats[status.value]?.count} changue={pagination.stats[status.value]?.percent} config={config} />
 
                     )
                 })}
