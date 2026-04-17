@@ -27,24 +27,24 @@ router.post("/", protec, async (req, res) => {
 
 router.get("/", protec, async (req, res) => {
     try {
-        const { search, status, priority, cursor, limit = 5, sort = "t.id", statusxpage } = req.query;
+        const { search, status, priority, cursor, limit = 5, sort = "t.id", statusxpage, overdue } = req.query;
         const allowedSort = ["t.id", "due_date", "created_at", "priority_id"];
         const sortField = allowedSort.includes(sort) ? sort : "t.id";
 
         let baseQuery = `FROM tasks t JOIN status e ON t.status_id = e.id JOIN priority p ON t.priority_id = p.id WHERE t.user_id = $1`
 
-
-
         const values = [req.user.id];
-
         const filterValues = [req.user.id];
         let filterIndex = 2;
-
 
         if (statusxpage === "active") {
             baseQuery += ` AND t.status_id IN (1,2)`;
         } else if (statusxpage === "completed") {
             baseQuery += ` AND t.status_id = 3`;
+        }
+
+        if (overdue === "true") {
+            baseQuery += ` AND t.due_date < CURRENT_DATE AND t.status_id != 3`;
         }
 
         if (status && status !== "all") {
@@ -54,16 +54,14 @@ router.get("/", protec, async (req, res) => {
 
         if (priority && priority !== "all") {
             baseQuery += ` AND t.priority_id = $${filterIndex++}`;
-            filterValues.push(priority)//[req.user.id,status,priority]
+            filterValues.push(priority)
         }
 
         if (search) {
             baseQuery += ` AND t.title  ILIKE $${filterIndex++}`;
-            filterValues.push(`%${search}%`);//[req.user.id,status,priority,"%algo%"]
+            filterValues.push(`%${search}%`);
         }
 
-
-        //Decidemimos segun la condicion solo datos y el total
         let dataQuery = `SELECT t.id, t.title, t.description, t.due_date, e.name AS status, p.name AS priority ${baseQuery}`;
         const dataValues = [...filterValues];
         let dataIndex = filterIndex;
@@ -73,44 +71,36 @@ router.get("/", protec, async (req, res) => {
             dataValues.push(cursor);
         }
 
-        //ordering
         dataQuery += ` ORDER BY ${sortField}`
-
-        //pagination
-        // const offset = (page - 1) * limit;[a,b,c,v,d,f]
-
         dataQuery += ` LIMIT $${dataIndex++}`;
         dataValues.push(limit + 1);
 
         const result = await pool.query(dataQuery, dataValues);
-
         const hasNextPage = result.rows.length > limit;
         const tasks = hasNextPage ? result.rows.slice(0, limit) : result.rows;
-
         const nextCursor = hasNextPage ? tasks[tasks.length - 1].id : null;
 
-        //count total tasks whit queries
         const totalFilterQuery = await pool.query(`SELECT COUNT(*) ${baseQuery}`, filterValues)
         const totalFilterTasks = totalFilterQuery.rows[0].count;
 
         const totalQuery = await pool.query("SELECT COUNT(*) FROM tasks WHERE user_id = $1", [req.user.id])
-        const TotalTasks = totalQuery.rows[0].count;//0
+        const TotalTasks = totalQuery.rows[0].count;
 
-        // Count total of status
+        const tasksOverDue = await pool.query("SELECT * FROM tasks where due_date < CURRENT_DATE AND status_id != 3 AND user_id = $1", [req.user.id])
+        const totalOverDue = tasksOverDue.rows.length;
+
         const totalStatus = await pool.query("SELECT e.name AS status, COUNT(t.id) AS count FROM status e LEFT JOIN tasks t ON t.status_id = e.id  AND t.user_id = $1 GROUP BY e.name", [req.user.id]);
-        // console.log(totalStatus);
         const stats = totalStatus.rows.reduce((acc, status) => {
             const percent = TotalTasks > 0 ? Math.round((status.count * 100) / TotalTasks) : 0;
             acc[status.status] = { count: Number(status.count), percent };
             return acc;
         }, {})
 
-
-
         res.status(200).json({
             total: parseInt(TotalTasks),
             nextCursor,
             limit: parseInt(limit),
+            overdue: totalOverDue,
             tasks: tasks,
             stats: { ...stats, totalFilterTasks }
         });

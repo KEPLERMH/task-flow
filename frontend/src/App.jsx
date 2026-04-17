@@ -13,6 +13,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
 
     const checkAuth = async () => {
@@ -20,7 +21,6 @@ function App() {
         const res = await currentUser();
         setUser(res.data)
       } catch (error) {
-        console.log(error)
         setUser(null);
       } finally {
         setLoading(false);

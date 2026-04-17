@@ -4,7 +4,7 @@ import { logout } from "../../services/authServices"
 import { useNavigate } from "react-router-dom"
 import ToggleBotton from "../ui/ToggleBotton"
 
-const Sidebar = ({ setSidebarOpen, sidebarOpen, user, setUser, isDesktop, colapsed, setColapsed }) => {
+const Sidebar = ({ setSidebarOpen, sidebarOpen, user, setUser, isDesktop, colapsed, setColapsed, sidebarOpenMediaQuery }) => {
     const navigate = useNavigate();
     const Logout = async () => {
         try {
@@ -18,7 +18,7 @@ const Sidebar = ({ setSidebarOpen, sidebarOpen, user, setUser, isDesktop, colaps
     return (
 
         <>
-            {sidebarOpen && (
+            {sidebarOpenMediaQuery && (
                 <div onClick={!isDesktop ? () => setSidebarOpen(prev => !prev) : undefined} className="fixed inset-0 bg-black/50 z-4 ">
                 </div>
             )}
@@ -41,6 +41,7 @@ const Sidebar = ({ setSidebarOpen, sidebarOpen, user, setUser, isDesktop, colaps
                         <SidebarNav setSidebarOpen={setSidebarOpen} isDesktop={isDesktop} colapsed={colapsed} />
                     </nav>
                 </div>
+
                 <footer className=" border-t border-text/30 px-3.5 py-3 space-y-3">
                     <div className="flex items-center gap-3">
                         <div className="shrink-0 rounded-full h-10 w-10  flex items-center justify-center bg-primaryPurple/10 text-primaryPurple  font-medium aria-hidden:true">{user.name[0].toUpperCase()}</div>

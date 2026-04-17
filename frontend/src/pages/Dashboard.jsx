@@ -8,23 +8,18 @@ import ListTasks from '../components/ui/ListTasks'
 const Dashboard = () => {
     const { tasks, pagination, nextPage, reload, setActiveTask, setTaskEditing, handleSubmitTask } = useOutletContext();
 
-
     return (
         <section className='space-y-6'>
             <MainHeader title={"My tasks"} description={"Manage and track all your tasks in one place"} />
 
             {/* stats about tasks */}
-            <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
+            <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 lg:gap-6'>
 
-                <StatCard total={pagination.total} textColor={"text-blue"} bg={"bg-blue/10"} percent={pagination.total > 0 ? "100" : "0"} titleStat={"Total"} />
-
-                {/* {TASK_STATUS.map((status) => {
-                    const config = STATUS_CONFIG[status.value];
-                    return (
-                        <StatCard key={status.value} total={pagination.stats[status.value].count} textColor={config.text} bg={config.bg} percent={pagination.stats[status.value].percent} titleStat={status.label} />
-
-                    )
-                })} */}
+                {/* <StatCard total={pagination.total} textColor={"text-blue"} bg={"bg-blue/10"} percent={pagination.total > 0 ? "100" : "0"} titleStat={"Total"} /> */}
+                <StatCard value={pagination.total} config={{
+                    bg: "bg-blue/10",
+                    text: "text-blue",
+                }} changue={pagination.total > 0 ? "100" : "0"} title={"Total"} />
 
                 {TASK_STATUS.map((status) => {
                     const config = STATUS_CONFIG[status.value];

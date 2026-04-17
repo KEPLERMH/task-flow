@@ -7,6 +7,7 @@ import { registerUser } from "../../services/authServices";
 const RegisterForm = ({ moveCircle, setUser }) => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
     const navigate = useNavigate();
+
     const onSubmit = async (data) => {
         // console.log(data);
         try {
@@ -25,6 +26,7 @@ const RegisterForm = ({ moveCircle, setUser }) => {
         >
 
             <h1 className="font-bold text-center text-4xl mb-3">Inscribirse</h1>
+
             <div className=" w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60">
                 <UserRound className=" text-neutral-400" />
                 <input
@@ -41,7 +43,7 @@ const RegisterForm = ({ moveCircle, setUser }) => {
                 <input
                     type="email"
                     id="email"
-                    placeholder="Username"
+                    placeholder="Email"
                     className=" w-full border-none outline-none placeholder:text-neutral-400 placeholder:text-lg"
                     {...register("email", { required: true })}
                 />

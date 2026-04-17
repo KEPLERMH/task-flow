@@ -1,18 +1,6 @@
 
-// const StatCard = ({ total, textColor, percent, titleStat, bg }) => {
-//     return (
-//         <div className="border border-black/10 shadow-sm p-3 rounded-2xl md:p-5">
-//             <p className='text-sm text-second'>{titleStat}</p>
-//             <div className='flex justify-start gap-2 items-center'>
-//                 <span className={`font-semibold text-2xl ${textColor}`}>{total}</span>
-//                 <span className={`px-2 py-1 ${bg} rounded-2xl text-xs ${textColor}`}>{percent}%</span>
-//             </div>
-//         </div>
-//     )
-// }
 
 const StatCard = ({ title, value, changue, icon, config }) => {
-    console.log(config);
     return (
         <div className="border border-black/10 shadow-sm p-3 rounded-2xl md:p-5 space-y-2">
 

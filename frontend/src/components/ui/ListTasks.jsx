@@ -26,7 +26,7 @@ const ListTasks = ({ tasks, pagination, setActiveTask, reload, setTaskEditing })
             <p className='font-medium text-lg'>All Task {pagination.stats.totalFilterTasks}</p>
 
             {/* all tasks */}
-            <div className='grid grid-cols-1 gap-3'>
+            <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3'>
                 {tasks.length > 0 && (tasks.map((task) => (<TaskCard key={task.id} task={task} reload={reload} handleEdit={handleEdit} />)))}
             </div>
 
