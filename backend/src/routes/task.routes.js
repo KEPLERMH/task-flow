@@ -117,7 +117,6 @@ router.get("/:id", protec, async (req, res) => {
         const tasks = await pool.query("SELECT t.title, t.description, t.due_date, e.name AS estatus, p.name AS priority FROM tasks t JOIN users u ON t.user_id = u.id JOIN status e ON t.status_id = e.id JOIN priority p ON t.priority_id = p.id WHERE t.id=$1 AND u.id = $2", [id, req.user.id]);
         res.status(201).json(tasks.rows[0]);
     } catch (error) {
-        console.log(error);
         res.status(500).json({ message: "Error fetching tasks" })
     }
 })
@@ -172,15 +171,11 @@ router.put("/:id", protec, async (req, res) => {
         const updateTask = await pool.query(`UPDATE tasks SET ${fields.join(", ")} WHERE id = $${index} RETURNING *`, values);
 
         const update = await pool.query("SELECT * FROM tasks WHERE id = $1", [req.params.id])
-        console.log(values);
-        console.log(update.rows);
-        console.log(fields);
 
 
-        // console.log(updateTask.rows);
+
         res.status(201).json(updateTask.rows[0]);
     } catch (error) {
-        console.log(error);
         if (error.status === "23503") {
             res.status(400).json({ message: "Invalid status or priority" })
         }
@@ -201,7 +196,6 @@ router.delete("/:id", protec, async (req, res) => {
 
         res.status(201).json({ message: "Task deleted successfully" })
     } catch (error) {
-        console.log(error);
         res.status(500).json({ message: "Error Deleting task" })
     }
 })
