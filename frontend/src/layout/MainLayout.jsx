@@ -16,7 +16,8 @@ const MainLayout = ({ user, setUser }) => {
     const [taskEditing, setTaskEditing] = useState(null);
 
 
-    const tasksState = useTasks();
+    const tasksState = useTasks();//{tasks, create, update, reload, pagination}
+
 
     const isDesktop = useMediaQuery("(min-width: 1024px)");
     const sidebarOpenMediaQuery = isDesktop ? false : sidebarOpen;

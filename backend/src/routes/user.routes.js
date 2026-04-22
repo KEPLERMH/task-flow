@@ -11,7 +11,7 @@ const router = Router();
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "none",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "strict", //usas none solo si tu frontend y backend estan en dominios diferentes y ambos con https, y usas strict si estan en el mismo dominio o en desarrollo, el none necesita secure true, y el strict puede ser secure false
   maxAge: 30 * 24 * 60 * 60 * 1000,
 };
 
@@ -48,7 +48,6 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
   try {
-    console.log(req.body)
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(401).json({ message: "Please provide all the fields" });
@@ -59,13 +58,12 @@ router.post("/login", async (req, res) => {
     if (user.rows.length === 0) {
       return res.status(400).json({ message: "Invalid Credentials" })
     }
+
     const userData = user.rows[0];//{}
-    console.log(userData.password);
-    const isMatch = bcrypt.compare(password, userData.password);
+    const isMatch = await bcrypt.compare(password, userData.password);
     if (!isMatch) {
       return res.status(400).json({ message: 'Invalid Credentials' })
     }
-
     const token = tokenGenerate(userData.id);
     res.cookie("token", token, cookieOptions);
     res.status(201).json({ user: { name: userData.name, email: userData.email } })

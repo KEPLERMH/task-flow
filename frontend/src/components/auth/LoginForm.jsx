@@ -2,8 +2,10 @@ import { UserRound, Lock, Facebook, Twitch, Linkedin, Twitter, Chrome } from "lu
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { login } from "../../services/authServices";
+import { useState } from "react";
 
 const LoginForm = ({ moveCircle, setUser }) => {
+    const [error, setError] = useState("");
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
     const navigate = useNavigate();
 
@@ -12,8 +14,9 @@ const LoginForm = ({ moveCircle, setUser }) => {
             const res = await login(data)
             setUser(res.data.user)
             navigate("/dashboard")
+            console.log(res);
         } catch (error) {
-            console.log(error)
+            setError(error.response.data.message);
         }
         reset();
     }
@@ -22,6 +25,8 @@ const LoginForm = ({ moveCircle, setUser }) => {
         <form onSubmit={handleSubmit(onSubmit)} className={` w-full flex flex-col justify-end items-center gap-5 overflow-hidden  transition-all duration-700 
             ${!moveCircle ? "translate-y-[60%] opacity-100" : "translate-y-[120%] opacity-0"}`}
         >
+            <p className="text-red">{error}</p>
+
             <h1 className="font-bold text-center text-4xl">Iniciar sesion</h1>
             <div className="relative w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60">
                 <UserRound className=" text-neutral-400" />

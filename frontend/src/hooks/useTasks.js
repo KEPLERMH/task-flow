@@ -32,6 +32,15 @@ export const useTasks = () => {
             setPagination({ total: res.data.total, nextCursor: res.data.nextCursor, limit: res.data.limit, stats: res.data.stats, overdue: res.data.overdue })
         } catch (error) {
             console.log(error)
+            if (error.response?.status === 401) {
+                console.log("No autorizado");
+
+                // 🔥 limpiar sesión
+                localStorage.removeItem("token");
+
+                // 🔥 redirigir
+                window.location.href = "/";
+            }
         }
     }
 

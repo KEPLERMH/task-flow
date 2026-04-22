@@ -9,7 +9,6 @@ const RegisterForm = ({ moveCircle, setUser }) => {
     const navigate = useNavigate();
 
     const onSubmit = async (data) => {
-        // console.log(data);
         try {
             const res = await registerUser(data)
             navigate("/dashboard")
@@ -27,34 +26,35 @@ const RegisterForm = ({ moveCircle, setUser }) => {
 
             <h1 className="font-bold text-center text-4xl mb-3">Inscribirse</h1>
 
-            <div className=" w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60">
+            <div className=" w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60 relative">
                 <UserRound className=" text-neutral-400" />
                 <input
                     type="text"
                     id="name"
                     placeholder="Name"
                     className=" w-full border-none outline-none placeholder:text-neutral-400 placeholder:text-lg"
-                    {...register("name", { required: true })}
+                    {...register("name", { required: "Name is required" })}
                 />
-                {/* {console.log(errors)} */}
+                {errors.name && (<p className="absolute right-0 translate-x-30  text-red text-xs">{errors.name.message}</p>)}
             </div>
-            <div className=" w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60">
+            <div className=" w-full max-w-95  h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60 relative">
                 <UserRound className=" text-neutral-400" />
                 <input
                     type="email"
                     id="email"
                     placeholder="Email"
                     className=" w-full border-none outline-none placeholder:text-neutral-400 placeholder:text-lg"
-                    {...register("email", { required: true })}
+                    {...register("email", { required: "Email is required" })}
                 />
-                {/* {console.log(errors)} */}
+                {errors.email && (<p className="absolute right-0 translate-x-30  text-red text-xs">{errors.email.message}</p>)}
             </div>
-            <div className="overflow-hidden w-full max-w-95 h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60">
+            <div className=" w-full max-w-95 h-13.5 py-2 px-1.5 rounded-3xl font-medium text-xl grid grid-cols-[1fr_5fr] place-items-center bg-neutral-200/60 relative">
                 <Lock className="text-neutral-400" />
-                <input type="password" id="password" placeholder="Password" {...register("password", { required: true })}
+                <input type="password" id="password" placeholder="Password" {...register("password", { required: "Password is required" })}
                     className=" w-full border-none outline-none placeholder:text-neutral-400 placeholder:text-lg "
 
                 />
+                {errors.password && (<p className="absolute right-0 translate-x-36  text-red text-xs">{errors.password.message}</p>)}
             </div>
 
             <button type="submit" className="border px-12 py-3 rounded-full bg-primaryPurple  text-lg font-medium text-white cursor-pointer">LOGIN</button>
